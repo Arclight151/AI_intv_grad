@@ -92,10 +92,16 @@ def run_module(video_path, detector=None, frame_interval=30, display=False):
     cv2.destroyAllWindows()
 
     # 루프 종료 후, AU 기반 점수 출력 및 시각화 함수 출력
-    visualize_emo_data(list_for_emo_plot)
-
     au_score = finalize_au_score()
-    print(au_score)
+    if au_score is not None:
+        au_score_total = au_score["total_expression_score"]
+        print("분야별 AU 점수: ", au_score)
+        print("최종 AU 점수: ", au_score_total)
+        print(expression_text_feedback(au_score_total))
+    else:
+        print("AU 점수 데이터 없음/오류 발생")
+
+    visualize_emo_data(list_for_emo_plot)
 
 
 # 실제 Detector 함수
